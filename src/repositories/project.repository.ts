@@ -29,8 +29,8 @@ export class ProjectRepository {
     const pool = await poolPromise;
 
     const query = `
-      INSERT INTO Projects (Name, Description, StartDate, FinishedDate, CreatorEmployeeNumber)
-      OUTPUT INSERTED.ProjectId, INSERTED.Name, INSERTED.Description, INSERTED.StartDate, INSERTED.FinishedDate, INSERTED.CreatorEmployeeNumber
+      INSERT INTO Projects (name, description, start_date, finished_date, creator_employee_number)
+      OUTPUT INSERTED.project_id, INSERTED.name, INSERTED.description, INSERTED.start_date, INSERTED.finished_date, INSERTED.creator_employee_number
       VALUES (@name, @description, @start_date, @finished_date, @creator_employee_number)
     `;
 

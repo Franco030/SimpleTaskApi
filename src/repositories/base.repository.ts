@@ -1,0 +1,53 @@
+import { poolPromise } from '../config/db.js';
+
+export class BaseRepository<T, CreateDTO extends object> {
+  constructor(
+    protected tableName: string,
+    protected validColumns: string[]
+  ) { }
+
+  async findBy<K extends keyof T>(field: K, value: T[K]): Promise<T[]> {
+    const pool = await poolPromise;
+
+    if (!this.validColumns.includes(String(field))) {
+      throw new Error(`The field ${String(field)} is not valid`);
+    }
+
+    const selectFields = this.validColumns.join(', ');
+    const query = `SELECT ${selectFields} FROM ${this.tableName} WHERE ${String(field)} = @value`;
+
+    const result = await pool.request()
+      .input('value', value)
+      .query(query);
+
+    return result.recordset as T[];
+  }
+
+  async findOneBy<K extends keyof T>(field: K, value: T[K]): Promise<T | null> {
+    const results = await this.findBy(field, value);
+    return results.length > 0 ? results[0] as T : null;
+  }
+
+  async create(data: CreateDTO): Promise<T> {
+    const pool = await poolPromise;
+
+    const keys = Object.keys(data);
+    const columns = keys.join(', ');
+    const valuesParams = keys.map(k => `@${k}`).join(', ');
+
+    const query = `
+      INSERT INTO ${this.tableName} (${columns})
+      OUTPUT INSERTED.*
+      VALUES (${valuesParams})
+    `;
+
+    const request = pool.request();
+
+    for (const key of keys) {
+      request.input(key, (data as any)[key]);
+    }
+
+    const result = await request.query(query);
+    return result.recordset[0] as T;
+  }
+}

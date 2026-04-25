@@ -25,13 +25,13 @@ export class TaskRepository {
     return results.length > 0 ? results[0] as Task : null;
   }
 
-  async create(taskData: Omit<Task, 'task_id' | 'closed'>): Promise<Task> {
+  async create(taskData: Omit<Task, 'task_id'>): Promise<Task> {
     const pool = await poolPromise;
 
     const query = `
-      INSERT INTO Tasks (Title, Description, DueDate, IssueDate, UpdateDate, ProjectId, CreatorEmployeeNumber, AssignedToEmployeeNumber)
-      OUTPUT INSERTED.TaskId, INSERTED.Title, INSERTED.Description, INSERTED.DueDate, INSERTED.IssueDate, INSERTED.UpdateDate, INSERTED.closed, INSERTED.ProjectId, INSERTED.CreatorEmployeeNumber, INSERTED.AssignedToEmployeeNumber
-      VALUES (@title, @decription, @due_date, @issue_date, @update_date, @project_id, @creator_employee_number, @assigned_to_employee_number)
+      INSERT INTO Tasks (title, description, due_date, issue_date, update_date, closed, project_id, creator_employee_number, assigned_to_employee_number)
+      OUTPUT INSERTED.task_id, INSERTED.title, INSERTED.description, INSERTED.due_date, INSERTED.issue_date, INSERTED.update_date, INSERTED.closed, INSERTED.project_id, INSERTED.creator_employee_number, INSERTED.assigned_to_employee_number
+      VALUES (@title, @description, @due_date, @issue_date, @update_date, @closed, @project_id, @creator_employee_number, @assigned_to_employee_number)
     `;
 
     const result = await pool.request()
@@ -40,6 +40,7 @@ export class TaskRepository {
       .input('due_date', taskData.due_date)
       .input('issue_date', taskData.issue_date)
       .input('update_date', taskData.update_date)
+      .input('closed', taskData.closed)
       .input('project_id', taskData.project_id)
       .input('creator_employee_number', taskData.creator_employee_number)
       .input('assigned_to_employee_number', taskData.assigned_to_employee_number)

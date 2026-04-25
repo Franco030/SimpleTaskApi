@@ -1,30 +1,30 @@
-CREATE DATABASE Activites;
+CREATE DATABASE Activities;
 GO
 
-USE Actividades;
+USE Activities;
 GO
 
 CREATE TABLE Projects (
-  ProjectId INT IDENTITY(1,1) PRIMARY KEY,
-  Name VARCHAR(100) NOT NULL,
-  Description NVARCHAR(MAX),
-  StartDate DATE,
-  FinishedDate DATE,
-  CreatorEmployeeNumber VARCHAR(20)
+  project_id INT IDENTITY(1,1) PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  description NVARCHAR(MAX),
+  start_date DATE,
+  finished_date DATE,
+  creator_employee_number VARCHAR(20)
 );
 GO
 
 CREATE TABLE Tasks (
-  TaskId INT IDENTITY(1,1) PRIMARY KEY,
-  Title VARCHAR(150) NOT NULL,
-  Description NVARCHAR(MAX),
-  DueDate DATETIME,
-  IssueDate DATETIME,
-  UpdateDate DATETIME,
-  Closed BIT DEFAULT 0 NOT NULL,
-  ProjectId INT,
-  CreatorEmployeeNumber VARCHAR(20),
-  AssignedToEmployeeNumber VARCHAR(20),
-  CONSTRAINT FK_Tasks_Projects FOREIGN KEY (ProjectId) REFERENCES Projects(ProjectId) ON DELETE CASCADE
+  task_id INT IDENTITY(1,1) PRIMARY KEY,
+  title VARCHAR(150) NOT NULL,
+  description NVARCHAR(MAX),
+  due_date DATETIME,
+  issue_date DATETIME,
+  update_date DATETIME,
+  closed BIT DEFAULT 0 NOT NULL,
+  project_id INT,
+  creator_employee_number VARCHAR(20),
+  assigned_to_employee_number VARCHAR(20),
+  CONSTRAINT FK_Tasks_Projects FOREIGN KEY (project_id) REFERENCES Projects(project_id) ON DELETE CASCADE
 );
 GO

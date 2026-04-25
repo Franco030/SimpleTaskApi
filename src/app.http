@@ -30,14 +30,14 @@ Content-Type: application/json
 
 {
   "assigned_to_employee_number": "E000006400",
-  "closed": 0,
+  "closed": false,
   "creator_employee_number": "E000006422",
   "description": "Tienen que comprar una prensa",
   "due_date": "2026-05-15",
   "issue_date": "2026-05-01",
   "project_id": 1,
   "title": "Comprar Prensas",
-  "update_date": ""
+  "update_date": "2026-05-01"
 }
 
 
