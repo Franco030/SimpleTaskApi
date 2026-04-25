@@ -14,4 +14,8 @@ export const TaskSchema = z.object({
 });
 
 export type Task = z.infer<typeof TaskSchema>;
+export type CreateTaskDTO = Omit<Task, 'task_id'>;
+export const CreateTaskSchema = TaskSchema.omit({ task_id: true });
 export const taskColumns = Object.keys(TaskSchema.shape);
+export const tableName = 'Tasks';
+export const primaryKey = 'task_id' as const;

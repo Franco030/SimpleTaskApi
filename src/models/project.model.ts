@@ -10,4 +10,8 @@ export const ProjectSchema = z.object({
 });
 
 export type Project = z.infer<typeof ProjectSchema>;
+export type CreateProjectDTO = Omit<Project, 'project_id'>;
+export const CreateProjectSchema = ProjectSchema.omit({ project_id: true });
 export const projectColumns = Object.keys(ProjectSchema.shape);
+export const tableName = 'Projects';
+export const primaryKey = 'project_id' as const;

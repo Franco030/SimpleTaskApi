@@ -32,7 +32,6 @@ export class BaseController<PK extends string, T extends Record<PK, number>, Cre
 
   create = async (req: Request, res: Response): Promise<void> => {
     try {
-      // Usamos el esquema inyectado para validar
       const parsedData = this.createSchema.parse(req.body);
       const newRecord = await this.service.create(parsedData);
 

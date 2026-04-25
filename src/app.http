@@ -20,7 +20,7 @@ Content-Type: application/json
 
 ### GET Project with ID
 
-GET http://localhost:3000/api/projects/1 HTTP/1.1
+GET http://localhost:3000/api/projects/2 HTTP/1.1
 
 
 ### POST Tasks
@@ -35,7 +35,7 @@ Content-Type: application/json
   "description": "Tienen que comprar una prensa",
   "due_date": "2026-05-15",
   "issue_date": "2026-05-01",
-  "project_id": 1,
+  "project_id": 2,
   "title": "Comprar Prensas",
   "update_date": "2026-05-01"
 }
@@ -43,4 +43,4 @@ Content-Type: application/json
 
 ### GET Task with ID
 
-GET http://localhost:3000/api/tasks/1 HTTP/1.1
+GET http://localhost:3000/api/tasks/2 HTTP/1.1
