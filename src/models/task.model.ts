@@ -3,8 +3,8 @@ import { z } from 'zod';
 export const TaskSchema = z.object({
   id: z.number(),
   description: z.string(),
-  issue_date: z.date(),
-  due_date: z.date(),
+  issue_date: z.coerce.date(),
+  due_date: z.coerce.date(),
   closed: z.boolean(),
 });
 
