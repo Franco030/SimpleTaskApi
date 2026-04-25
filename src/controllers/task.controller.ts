@@ -15,7 +15,7 @@ export class TaskController {
         return;
       }
 
-      const task = await taskService.getTaskBy('id', id);
+      const task = await taskService.getTaskBy('task_id', id);
 
       res.status(200).json(task);
     } catch (error: any) {
@@ -29,7 +29,7 @@ export class TaskController {
 
   async createTask(req: Request, res: Response): Promise<void> {
     try {
-      const CreatedTaskSchema = TaskSchema.omit({ id: true, issue_date: true, closed: true });
+      const CreatedTaskSchema = TaskSchema.omit({ task_id: true });
       const taskData = CreatedTaskSchema.parse(req.body);
       const newTask = await taskService.createTask(taskData);
 

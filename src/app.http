@@ -1,6 +1,26 @@
-### GET Task with ID
+### First we need to POST a Project -> We GET it
 
-GET http://localhost:3000/api/tasks/1 HTTP/1.1
+
+### Second we need to POST a Task with the ProjectId generated before -> We GET it
+
+
+### POST Projects
+
+POST http://localhost:3000/api/projects HTTP/1.1
+Content-Type: application/json
+
+{
+  "creator_employee_number": "E000006422",
+  "description": "Se tiene que comprar todo lo necesario para poder agregar una nueva linea de produccion, diferentes prensas y diferentes racks",
+  "finished_date": "2026-08-01",
+  "name": "Agregar una nueva linea de produccion",
+  "start_date": "2026-05-01"
+}
+
+
+### GET Project with ID
+
+GET http://localhost:3000/api/projects/1 HTTP/1.1
 
 
 ### POST Tasks
@@ -9,6 +29,18 @@ POST http://localhost:3000/api/tasks HTTP/1.1
 Content-Type: application/json
 
 {
-  "description": "Tienen que arreglar una maquina",
-  "due_date": "2026-09-28"
+  "assigned_to_employee_number": "E000006400",
+  "closed": 0,
+  "creator_employee_number": "E000006422",
+  "description": "Tienen que comprar una prensa",
+  "due_date": "2026-05-15",
+  "issue_date": "2026-05-01",
+  "project_id": 1,
+  "title": "Comprar Prensas",
+  "update_date": ""
 }
+
+
+### GET Task with ID
+
+GET http://localhost:3000/api/tasks/1 HTTP/1.1

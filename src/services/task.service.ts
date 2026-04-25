@@ -16,13 +16,13 @@ export class TaskService {
     const task = await this.taskRepository.findTask(field, value);
 
     if (!task) {
-      throw new Error(`User was not found with ${String(field)}: ${value}`);
+      throw new Error(`Task was not found with ${String(field)}: ${value}`);
     }
 
     return task;
   }
 
-  async createTask(taskData: Omit<Task, 'id' | 'issue_date' | 'closed'>): Promise<Task> {
+  async createTask(taskData: Omit<Task, 'task_id'>): Promise<Task> {
     const newTask = await this.taskRepository.create(taskData);
 
     return newTask;
