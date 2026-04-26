@@ -7,6 +7,16 @@ export class BaseRepository<PK extends string, T extends Record<PK, number>, Cre
     protected validColumns: string[]
   ) { }
 
+  async findAll(): Promise<T[]> {
+    const pool = await poolPromise;
+
+    const query = `SELECT * FROM ${this.tableName}`;
+
+    const result = await pool.request().query(query);
+
+    return result.recordset as T[];
+  }
+
   async findBy<K extends keyof T>(field: K, value: T[K]): Promise<T[]> {
     const pool = await poolPromise;
 

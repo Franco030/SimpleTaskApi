@@ -9,6 +9,15 @@ export class BaseController<PK extends string, T extends Record<PK, number>, Cre
     protected primaryKeyName: PK
   ) { }
 
+  getAll = async (_: Request, res: Response): Promise<void> => {
+    try {
+      const records = await this.service.getAll();
+      res.status(200).json(records);
+    } catch (error: any) {
+      res.status(500).json({ message: 'Server internal error' });
+    }
+  }
+
   getById = async (req: Request, res: Response): Promise<void> => {
     try {
       const id = parseInt(req.params.id as string, 10);

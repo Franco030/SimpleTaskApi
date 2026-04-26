@@ -3,6 +3,10 @@ import { BaseRepository } from '../repositories/base.repository.js';
 export class BaseService<PK extends string, T extends Record<PK, number>, CreateDTO extends object> {
   constructor(protected repository: BaseRepository<PK, T, CreateDTO>) { }
 
+  async getAll(): Promise<T[]> {
+    return await this.repository.findAll();
+  }
+
   async getBy<K extends keyof T>(field: K, value: T[K]): Promise<T> {
     if (value === undefined || value === null || String(value).trim() === '') {
       throw new Error(`Field cannot be empty`);
@@ -11,7 +15,7 @@ export class BaseService<PK extends string, T extends Record<PK, number>, Create
     const record = await this.repository.findOneBy(field, value);
 
     if (!record) {
-      throw new Error(`Record was not found with ${String(field)}: ${value}`);
+      throw new Error(`Record not found with ${String(field)}: ${value}`);
     }
 
     return record;
