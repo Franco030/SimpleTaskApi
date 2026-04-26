@@ -4,7 +4,7 @@ import { z } from 'zod';
 
 export class BaseController<PK extends string, T extends Record<PK, number>, CreateDTO extends Object> {
   constructor(
-    protected service: BaseService<T, CreateDTO>,
+    protected service: BaseService<PK, T, CreateDTO>,
     protected createSchema: z.ZodSchema<CreateDTO>,
     protected primaryKeyName: PK
   ) { }
@@ -55,4 +55,27 @@ export class BaseController<PK extends string, T extends Record<PK, number>, Cre
       }
     }
   };
+
+  delete = async (req: Request, res: Response): Promise<void> => {
+    try {
+      const id = parseInt(req.params.id as string, 10);
+
+      if (isNaN(id)) {
+        res.status(400).json({ message: 'ID is not a number' });
+      }
+
+      await this.service.delete(id as T[PK]);
+
+      res.status(200).json({
+        message: 'Successfully deleted'
+      });
+
+    } catch (error: any) {
+      if (error.message.included('not found')) {
+        res.status(404).json({ message: error.message });
+      } else {
+        res.status(500).json({ message: 'Server internal error' });
+      }
+    }
+  }
 }

@@ -6,5 +6,6 @@ const projectController = new ProjectController();
 
 router.get('/projects/:id', projectController.getById);
 router.post('/projects', projectController.create);
+router.post('/projects/:id', projectController.delete);
 
 export default router;

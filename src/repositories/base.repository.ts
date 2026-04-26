@@ -1,8 +1,9 @@
 import { poolPromise } from '../config/db.js';
 
-export class BaseRepository<T, CreateDTO extends object> {
+export class BaseRepository<PK extends string, T extends Record<PK, number>, CreateDTO extends object> {
   constructor(
     protected tableName: string,
+    public readonly primaryKeyName: PK,
     protected validColumns: string[]
   ) { }
 
@@ -49,5 +50,14 @@ export class BaseRepository<T, CreateDTO extends object> {
 
     const result = await request.query(query);
     return result.recordset[0] as T;
+  }
+
+  async delete(id: T[PK]): Promise<void> {
+    const pool = await poolPromise;
+
+    const query = `DELETE FROM ${this.tableName} WHERE ${this.primaryKeyName} = @id`;
+    await pool.request()
+      .input('id', id)
+      .query(query);
   }
 }
