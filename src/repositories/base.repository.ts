@@ -32,9 +32,9 @@ export class BaseRepository<PK extends string, T extends Record<PK, number>, Cre
   async create(data: CreateDTO): Promise<T> {
     const pool = await poolPromise;
 
-    const keys = Object.keys(data);
+    const keys = Object.keys(data) as Array<keyof CreateDTO>;
     const columns = keys.join(', ');
-    const valuesParams = keys.map(k => `@${k}`).join(', ');
+    const valuesParams = keys.map(k => `@${String(k)}`).join(', ');
 
     const query = `
       INSERT INTO ${this.tableName} (${columns})
@@ -45,7 +45,7 @@ export class BaseRepository<PK extends string, T extends Record<PK, number>, Cre
     const request = pool.request();
 
     for (const key of keys) {
-      request.input(key, (data as any)[key]);
+      request.input(key as string, data[key]);
     }
 
     const result = await request.query(query);
